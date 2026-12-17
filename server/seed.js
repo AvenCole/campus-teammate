@@ -1,6 +1,5 @@
 import { hashPassword } from "./auth.js";
 import { CHECKLIST_ITEMS } from "./constants.js";
-import { isSeeded, openDatabase } from "./db.js";
 
 export const DEMO_PASSWORD = "demo2026";
 
@@ -410,11 +409,16 @@ const timestamps = [
   "2026-12-05T12:00:00.000Z",
 ];
 
+function hasUsers(db) {
+  const row = db.prepare("SELECT COUNT(*) AS count FROM users").get();
+  return Number(row.count) > 0;
+}
+
 export function seedDatabase(db, { reset = false } = {}) {
   if (reset) {
     db.exec("DELETE FROM applications; DELETE FROM members; DELETE FROM projects; DELETE FROM sessions; DELETE FROM users;");
   }
-  if (isSeeded(db)) return { seeded: false };
+  if (hasUsers(db)) return { seeded: false };
 
   const now = "2026-12-16T08:00:00.000Z";
   const passwordHash = hashPassword(DEMO_PASSWORD);
@@ -502,16 +506,3 @@ export function seedDatabase(db, { reset = false } = {}) {
   return { seeded: true, users: users.length, projects: projects.length };
 }
 
-export function ensureSeed(db) {
-  if (!isSeeded(db)) return seedDatabase(db);
-  return { seeded: false };
-}
-
-// 作为脚本运行：node server/seed.js --reset
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}`) {
-  const reset = process.argv.includes("--reset");
-  const db = openDatabase();
-  const result = seedDatabase(db, { reset });
-  console.log(JSON.stringify(result));
-  db.close();
-}

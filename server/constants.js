@@ -9,6 +9,8 @@ export const COMPETITIONS = [
 
 export const ROLES = [
   "技术开发",
+  "后端开发",
+  "数据分析",
   "产品策划",
   "视觉设计",
   "财务分析",

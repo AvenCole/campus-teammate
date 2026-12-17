@@ -2,6 +2,11 @@ node_modules/
 apps/web/dist/
 apps/web/dist-demo/
 .demo-site/
+dist-edgeone/
+dist-test-fn/
+tools/drawio/
+tools/pw/node_modules/
+*.zip
 data/*.sqlite
 data/*.sqlite-shm
 data/*.sqlite-wal
@@ -9,3 +14,12 @@ data/*.sqlite-wal
 .env.local
 *.log
 .DS_Store
+.edgeone/*
+.tef_dist/*
+
+tools/pw/
+tools/test-edgeone*.mjs
+tools/screen-test.png
+tools/deploy*.log
+tools/edgeone-*.log
+tools/preview_pages/

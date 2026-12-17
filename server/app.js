@@ -2,8 +2,7 @@ import express from "express";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { openDatabase } from "./db.js";
-import { ensureSeed, seedDatabase, DEMO_PASSWORD } from "./seed.js";
+import { seedDatabase, DEMO_PASSWORD } from "./seed.js";
 import {
   clearSession,
   createSession,
@@ -33,10 +32,11 @@ function parseJsonArray(text) {
   return safeParse(text, []);
 }
 
-export function createApp(db = openDatabase(), { seed = true } = {}) {
-  if (seed) ensureSeed(db);
-  else if (!db.prepare("SELECT COUNT(*) AS c FROM users").get().c) {
-    seedDatabase(db);
+export function createApp(db, { seed = true } = {}) {
+  if (!db) throw new Error("createApp(db) 需要传入数据库实例");
+  if (seed) {
+    const count = Number(db.prepare("SELECT COUNT(*) AS c FROM users").get().c);
+    if (count === 0) seedDatabase(db);
   }
 
   const app = express();
