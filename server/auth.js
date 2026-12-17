@@ -1,13 +1,25 @@
 import { scryptSync, randomBytes, timingSafeEqual, createHash } from "node:crypto";
 
 export function hashPassword(password) {
+  // Cloudflare Workers 免费版 CPU 限额较低：在 Worker 中改用轻量加盐 SHA-256；
+  // 本地 Node.js 完整版仍使用 scrypt。
+  if (globalThis.__TEAMMATE_FAST_HASH__) {
+    const salt = globalThis.__TEAMMATE_SEEDING__ ? "teammate-demo" : randomBytes(16).toString("hex");
+    return `sha256:${salt}:${createHash("sha256").update(`${salt}:${password}`).digest("hex")}`;
+  }
   const salt = randomBytes(16).toString("hex");
   const hash = scryptSync(password, salt, 64).toString("hex");
   return `${salt}:${hash}`;
 }
 
 export function verifyPassword(password, stored) {
-  if (typeof stored !== "string" || !stored.includes(":")) return false;
+  if (typeof stored !== "string") return false;
+  if (stored.startsWith("sha256:")) {
+    const [, salt, hash] = stored.split(":");
+    if (!salt || !hash) return false;
+    return createHash("sha256").update(`${salt}:${password}`).digest("hex") === hash;
+  }
+  if (!stored.includes(":")) return false;
   const [salt, hash] = stored.split(":");
   const expected = Buffer.from(hash, "hex");
   const actual = scryptSync(password, salt, 64);

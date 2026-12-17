@@ -107,7 +107,7 @@ export function openEdgeOneDatabase() {
 
   function updateRows(sql, params) {
     // UPDATE projects SET a = ?, b = ?, ... WHERE id = ?
-    const m = sql.match(/^UPDATE (\w+) SET (.+) WHERE (\w+) = \?$/i);
+    const m = sql.match(/^UPDATE (\w+) SET (.+) WHERE (\w+)\s*=\s*\?$/i);
     if (!m) throw new Error("memory-db 未支持的 UPDATE: " + sql);
     const table = m[1];
     const sets = m[2].split(",").map((part) => part.trim().split("=")[0].trim());

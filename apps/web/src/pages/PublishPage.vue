@@ -61,9 +61,6 @@ async function submit() {
         <ArrowLeft :size="15" /> 返回项目列表
       </RouterLink>
       <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">发布招募</h1>
-      <p class="mt-1.5 text-sm text-base-content/60">
-        别只写「招人」。把缺什么角色、每周投多少时间、做到什么时候说清楚，合适的人才知道该不该来。
-      </p>
     </div>
 
     <form class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]" @submit.prevent="submit">

@@ -1,15 +1,15 @@
 # 队友 · 校园项目制组队与协作平台
 
-> 找对队友，打好下一场比赛。
+> 找对队友，把项目真正做出来。
 
 「队友」是一个面向大学生的**项目制组队与协作平台**：用结构化招募卡说明「缺什么角色、需要什么技能、每周投入多少时间、什么时候截止」，用可解释的匹配度告诉同学「为什么适合」，并在成队后用 5 项清单把分工、时间、成果归属和退出机制提前对齐。
 
-- **在线演示（GitHub Pages）**：<https://avencole.github.io/campus-teammate/>
+- **在线体验（Cloudflare Workers 全栈部署）**：<https://teammate.alexai.work/>
 - **源码仓库**：<https://github.com/AvenCole/campus-teammate>
 - **Release 下载**：<https://github.com/AvenCole/campus-teammate/releases/latest>
-- **主界面截图**：`docs/screenshots/01-home.png`
+- **主界面截图**：`docs/screenshots/online-home.png`
 
-![主界面](docs/screenshots/01-home.png)
+![主界面](docs/screenshots/online-home.png)
 
 ## 是什么
 
@@ -29,11 +29,11 @@
 
 ## 怎么用
 
-### 方式一：直接打开在线演示
+### 方式一：直接打开在线全栈版
 
-打开 <https://avencole.github.io/campus-teammate/>，点击右上角「登录 / 注册」，再点「一键填入演示账号」即可体验（演示账号 `linxi` 已预置 1 个发起的项目、2 条待处理申请和 4 条已发出的申请）。
+打开 <https://teammate.alexai.work/>，点击右上角「登录 / 注册」，再点「一键填入演示账号」即可体验。线上版部署在 Cloudflare Workers：前端静态资源由 Workers Assets 托管，`/api/*` 由 Hono + Durable Object 处理，数据与种子一致（10 位同学、12 个在招项目、30 条申请）。
 
-> 在线演示版是静态站点，所有操作数据保存在当前浏览器的 `localStorage`；刷新或换设备不会同步。完整的多用户版本请按下面方式在本机运行（同一台电脑或局域网内多个浏览器共享同一份 SQLite 数据）。
+> 线上版使用内存型演示数据（Durable Object 单实例），适合课程展示与体验；长期运行与持久化请按下面的本机完整版启动 SQLite。
 
 ### 方式二：在本机运行完整多用户版
 
@@ -83,7 +83,7 @@ npm run seed      # 可在需要时重置演示数据
 
 ## 去哪下载
 
-- **在线体验**：<https://avencole.github.io/campus-teammate/>
+- **在线体验**：<https://teammate.alexai.work/>
 - **Release 附件**：在 [Releases](https://github.com/AvenCole/campus-teammate/releases/latest) 下载 `campus-teammate-v1.0.0-source.zip`（完整可部署项目源码 + 运行说明），解压后按上面的「本机运行完整多用户版」步骤启动。
 
 ## 技术栈
@@ -93,7 +93,7 @@ npm run seed      # 可在需要时重置演示数据
 | 后端 | Node.js 26 + Express 5 + 内置 `node:sqlite` + Node `crypto`（scrypt 密码哈希、会话 Cookie） |
 | 前端 | Vue 3.5 + Vue Router 5 + Vite 8 + TypeScript 6 + Tailwind CSS 4 + daisyUI 5 + `@lucide/vue` |
 | 测试 | Node.js 内置测试运行器（`node --test`）覆盖接口与权限 |
-| 部署 | `npm start` 由 Express 同时提供 API 与前端静态站点；在线演示由 GitHub Actions 构建静态版并发布到 GitHub Pages |
+| 部署 | 线上：Cloudflare Workers（Workers Assets + Hono + Durable Object，自定义域名 `teammate.alexai.work`）；本机：`npm start` 由 Express 同时提供 API 与前端静态站点 |
 
 ### 目录结构
 
@@ -106,6 +106,7 @@ teammate-platform/
 │   ├── seed.js           # 演示种子数据（10 用户 / 12 项目 / 30 申请）
 │   ├── auth.js           # scrypt 哈希、会话 Cookie
 │   ├── match.js          # 可解释匹配度规则
+│   ├── edgeone-db.js     # 无服务器内存 SQL 适配器（Cloudflare / EdgeOne 共用）
 │   └── constants.js      # 赛事、角色、技能、清单项
 ├── apps/web/             # Vue 3 前端
 │   ├── src/pages/        # 首页、项目详情、发布招募、我的组队、技能名片、登录

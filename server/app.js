@@ -13,8 +13,7 @@ import {
 import { CHECKLIST_ITEMS, COMPETITIONS, GRADES, ROLES, SKILLS } from "./constants.js";
 import { computeMatch, safeParse } from "./match.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const WEB_DIST = path.resolve(__dirname, "..", "apps", "web", "dist");
+// 静态目录仅在本地 Node.js 完整版中需要；Worker 环境由平台托管静态资源。
 
 const ok = (res, data, status = 200) => res.status(status).json({ ok: true, data });
 const fail = (res, error, status = 400) => res.status(status).json({ ok: false, error });
@@ -32,7 +31,7 @@ function parseJsonArray(text) {
   return safeParse(text, []);
 }
 
-export function createApp(db, { seed = true } = {}) {
+export function createApp(db, { seed = true, secureCookie = process.env.COOKIE_SECURE === "true", serveStatic = true } = {}) {
   if (!db) throw new Error("createApp(db) 需要传入数据库实例");
   if (seed) {
     const count = Number(db.prepare("SELECT COUNT(*) AS c FROM users").get().c);
@@ -266,7 +265,7 @@ export function createApp(db, { seed = true } = {}) {
         )
         .run(username, hashPassword(password), displayName, new Date().toISOString());
       const user = getUserById(Number(info.lastInsertRowid));
-      createSession(db, Number(user.id), res, process.env.COOKIE_SECURE === "true");
+      createSession(db, Number(user.id), res, secureCookie);
       ok(res, { user: serializeUser(user, { includeContact: true }) }, 201);
     }),
   );
@@ -279,7 +278,7 @@ export function createApp(db, { seed = true } = {}) {
       if (!username || !password) return fail(res, "请输入用户名和密码");
       const user = db.prepare("SELECT * FROM users WHERE username = ?").get(username);
       if (!user || !verifyPassword(password, user.password_hash)) return fail(res, "用户名或密码不对", 401);
-      createSession(db, Number(user.id), res, process.env.COOKIE_SECURE === "true");
+      createSession(db, Number(user.id), res, secureCookie);
       ok(res, { user: serializeUser(user, { includeContact: true }) });
     }),
   );
@@ -664,11 +663,14 @@ export function createApp(db, { seed = true } = {}) {
   );
 
   // ---------------- static frontend ----------------
-  if (fs.existsSync(WEB_DIST)) {
-    app.use(express.static(WEB_DIST));
+  const webDistDir = serveStatic
+    ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "apps", "web", "dist")
+    : "";
+  if (serveStatic && fs.existsSync(webDistDir)) {
+    app.use(express.static(webDistDir));
     app.use((req, res, next) => {
       if (req.method !== "GET" || req.path.startsWith("/api/")) return next();
-      res.sendFile(path.join(WEB_DIST, "index.html"));
+      res.sendFile(path.join(webDistDir, "index.html"));
     });
   }
 

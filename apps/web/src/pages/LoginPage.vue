@@ -93,7 +93,6 @@ async function submitRegister() {
           </li>
         </ul>
       </div>
-      <p class="relative z-[1] mt-10 text-xs text-base-content/45">内测阶段 · 河北金融学院站 · 所有演示数据均为化名</p>
     </section>
 
     <!-- 表单侧 -->

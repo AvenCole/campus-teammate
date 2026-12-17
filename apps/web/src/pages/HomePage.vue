@@ -7,7 +7,6 @@ import {
   Plus,
   Search,
   SlidersHorizontal,
-  Sparkles,
   Target,
   UsersRound,
   X,
@@ -70,19 +69,10 @@ onMounted(() => void loadProjects());
     <!-- Hero -->
     <section class="hero-panel px-6 py-8 sm:px-10 sm:py-12 lg:px-14">
       <div class="relative z-[1] max-w-3xl">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="eyebrow">校园项目制组队 · 内测版</span>
-          <span class="badge badge-sm border-0 bg-secondary/25 text-base-content/80">
-            <Sparkles :size="12" class="mr-1" /> 河北金融学院首发
-          </span>
-        </div>
-        <h1 class="mt-4 text-3xl font-extrabold leading-[1.2] tracking-tight sm:text-4xl lg:text-5xl">
+        <h1 class="text-3xl font-extrabold leading-[1.2] tracking-tight sm:text-4xl lg:text-5xl">
           找对队友，<br class="sm:hidden" />
-          <span class="text-primary">打好下一场比赛</span>
+          <span class="text-primary">把项目真正做出来</span>
         </h1>
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-base-content/70 sm:text-lg">
-          大创、挑战杯、国创赛、三创赛……别再在群里刷屏找人了。填好你的技能名片，用结构化招募卡说明「缺什么角色、每周投多少时间、做到什么时候」，系统告诉你为什么匹配。
-        </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <RouterLink :to="publishTarget" class="btn btn-primary gap-1.5">
