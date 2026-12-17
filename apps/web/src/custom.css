@@ -1,0 +1,95 @@
+:root {
+  --hero-glow: oklch(0.78 0.13 80);
+}
+
+.form-control {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.form-control > .label-text {
+  display: block;
+}
+
+.label-text {
+  color: color-mix(in oklab, var(--color-base-content) 85%, transparent);
+}
+
+.project-card {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--color-primary) 14%, var(--color-base-300));
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(38rem 24rem at 88% -20%, color-mix(in oklab, var(--color-secondary) 26%, transparent), transparent 62%),
+    radial-gradient(30rem 22rem at -10% 120%, color-mix(in oklab, var(--color-primary) 16%, transparent), transparent 64%),
+    color-mix(in oklab, var(--color-base-100) 94%, transparent);
+  box-shadow: var(--surface-shadow);
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -6rem;
+  top: -6rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 999px;
+  border: 1px dashed color-mix(in oklab, var(--color-secondary) 45%, transparent);
+  pointer-events: none;
+}
+
+.feature-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-primary) 16%, var(--color-base-300));
+  background: color-mix(in oklab, var(--color-base-100) 80%, transparent);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+.role-chip {
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.role-chip:has(input:checked) {
+  border-color: var(--color-primary);
+  background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.soft-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-base-content) 14%, transparent), transparent);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-primary) 80%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transform: none !important;
+  }
+}

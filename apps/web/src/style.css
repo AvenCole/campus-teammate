@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: oklch(0.99 0.012 86);
+  --color-base-200: oklch(0.96 0.018 83);
+  --color-base-300: oklch(0.9 0.025 80);
+  --color-base-content: oklch(0.25 0.025 250);
+  --color-primary: oklch(0.42 0.13 252);
+  --color-primary-content: oklch(0.98 0.01 95);
+  --color-secondary: oklch(0.7 0.13 78);
+  --color-secondary-content: oklch(0.22 0.04 65);
+  --color-accent: oklch(0.58 0.16 30);
+  --color-accent-content: oklch(0.98 0.01 95);
+  --color-neutral: oklch(0.3 0.03 250);
+  --color-neutral-content: oklch(0.97 0.012 88);
+  --color-info: oklch(0.46 0.11 245);
+  --color-info-content: oklch(0.98 0.01 245);
+  --color-success: oklch(0.5 0.1 170);
+  --color-success-content: oklch(0.98 0.01 170);
+  --color-warning: oklch(0.48 0.12 65);
+  --color-warning-content: oklch(0.98 0.01 80);
+  --color-error: oklch(0.47 0.19 27);
+  --color-error-content: oklch(0.98 0.01 27);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: oklch(0.22 0.025 250);
+  --color-base-200: oklch(0.18 0.022 250);
+  --color-base-300: oklch(0.31 0.028 250);
+  --color-base-content: oklch(0.93 0.015 88);
+  --color-primary: oklch(0.74 0.11 250);
+  --color-primary-content: oklch(0.2 0.03 250);
+  --color-secondary: oklch(0.78 0.12 80);
+  --color-secondary-content: oklch(0.22 0.04 65);
+  --color-accent: oklch(0.74 0.13 35);
+  --color-accent-content: oklch(0.2 0.03 30);
+  --color-neutral: oklch(0.27 0.025 250);
+  --color-neutral-content: oklch(0.93 0.015 88);
+  --color-info: oklch(0.78 0.09 200);
+  --color-info-content: oklch(0.2 0.03 220);
+  --color-success: oklch(0.78 0.1 170);
+  --color-success-content: oklch(0.2 0.03 170);
+  --color-warning: oklch(0.82 0.13 60);
+  --color-warning-content: oklch(0.22 0.04 55);
+  --color-error: oklch(0.72 0.16 25);
+  --color-error-content: oklch(0.2 0.04 25);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+:root {
+  --surface-shadow:
+    0 1px 2px color-mix(in oklab, var(--color-neutral) 6%, transparent),
+    0 12px 32px -20px color-mix(in oklab, var(--color-neutral) 22%, transparent);
+  --coin-glow: oklch(0.78 0.13 80);
+  font-family:
+    system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-synthesis: none;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  isolation: isolate;
+  background-color: var(--color-base-200);
+  background-image: linear-gradient(
+    180deg,
+    var(--color-base-200),
+    var(--color-base-100) 32rem
+  );
+  color: var(--color-base-content);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      44rem 44rem at 100% -10rem,
+      color-mix(in oklab, var(--color-secondary) 22%, transparent),
+      transparent 70%
+    ),
+    repeating-radial-gradient(
+      circle at 100% 0,
+      color-mix(in oklab, var(--color-secondary) 24%, transparent) 0 1px,
+      transparent 1px 2.5rem
+    );
+  -webkit-mask-image: radial-gradient(56rem 56rem at 100% 0, #000 25%, transparent 100%);
+  mask-image: radial-gradient(56rem 56rem at 100% 0, #000 25%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    40rem 40rem at -8rem 24rem,
+    color-mix(in oklab, var(--color-primary) 8%, transparent),
+    transparent 70%
+  );
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.app-header {
+  background-color: color-mix(in oklab, var(--color-base-100) 92%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.app-header .menu {
+  --menu-active-bg: color-mix(in oklab, var(--color-primary) 12%, transparent);
+  --menu-active-fg: var(--color-primary);
+}
+
+.surface {
+  box-shadow: var(--surface-shadow);
+}
+
+.section-title {
+  position: relative;
+  padding-inline-start: 0.875rem;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 0.15em;
+  width: 0.25rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
+}
+
+.coin-card {
+  transition: transform 180ms ease;
+}
+
+.coin-card__accent {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 0.1875rem;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  opacity: 0.5;
+  transition: opacity 180ms ease;
+}
+
+.coin-thumb {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--color-secondary) 50%, transparent),
+    0 0 1.5rem color-mix(in oklab, var(--color-secondary) 32%, transparent);
+}
+
+.coin-thumb__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgb(255 255 255 / 0.55) 50%,
+    transparent 60%
+  );
+  translate: -130% 0;
+  transition: translate 650ms ease;
+}
+
+.coin-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-block: 2.5rem;
+}
+
+.coin-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in oklab, var(--color-secondary) 26%, transparent),
+      transparent 58%
+    ),
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      color-mix(in oklab, var(--color-primary) 10%, transparent) 0 1px,
+      transparent 1px 1.375rem
+    );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 32%, transparent 70%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 32%, transparent 70%);
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 150ms ease,
+    translate 150ms ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  translate: 0 0.5rem;
+}
+
+.page-leave-to {
+  opacity: 0;
+}
+
+@keyframes coin-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -0.5rem;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .coin-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .coin-card:hover .coin-card__accent {
+    opacity: 1;
+  }
+
+  .coin-card:hover .coin-thumb__shine {
+    translate: 130% 0;
+  }
+
+  .coin-stage .coin-visual {
+    animation: coin-float 6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-3d.coin-visual > .coin-face {
+    transform: none !important;
+    scale: 1 !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 100;
+  padding: 0.8rem;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (forced-colors: active) {
+  .coin-card,
+  .surface {
+    border: 1px solid CanvasText;
+  }
+}
