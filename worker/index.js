@@ -24,7 +24,7 @@ function initDb() {
 }
 
 // 所有 API 请求交给同一个 Durable Object 实例处理，保证会话与演示数据在请求之间一致。
-export class TeammateStore {
+export class TeammateState {
   constructor() {
     initDb();
     this.app = app;

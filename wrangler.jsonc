@@ -8,7 +8,7 @@
     "bindings": [
       {
         "name": "TEAMMATE_ROOM",
-        "class_name": "TeammateStore"
+        "class_name": "TeammateState"
       }
     ]
   },
@@ -20,6 +20,10 @@
     {
       "tag": "v2",
       "renamed_classes": [{ "from": "TeammateRoom", "to": "TeammateStore" }]
+    },
+    {
+      "tag": "v3",
+      "renamed_classes": [{ "from": "TeammateStore", "to": "TeammateState" }]
     }
   ],
   "assets": {
