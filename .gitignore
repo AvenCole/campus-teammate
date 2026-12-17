@@ -23,3 +23,5 @@ tools/screen-test.png
 tools/deploy*.log
 tools/edgeone-*.log
 tools/preview_pages/
+
+deliverables/
