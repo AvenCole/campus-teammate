@@ -1,7 +1,4 @@
-import { demoRequest } from "./demoApi";
-
 const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
-const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 
 export class ApiError extends Error {
   status: number;
@@ -12,15 +9,6 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  if (DEMO_MODE) {
-    try {
-      const method = (init.method || "GET").toUpperCase();
-      const body = typeof init.body === "string" ? JSON.parse(init.body) : undefined;
-      return await demoRequest<T>(method, path, body);
-    } catch (error: any) {
-      throw new ApiError(error?.message || "演示模式请求失败", Number(error?.status) || 400);
-    }
-  }
   let response: Response;
   try {
     response = await fetch(`${API_BASE}${path}`, {

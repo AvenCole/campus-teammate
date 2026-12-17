@@ -25,7 +25,7 @@
 - 正在参加或准备参加 **大创计划、挑战杯、中国国际大学生创新大赛、三创赛、学科竞赛** 的在校大学生；
 - 有项目缺技术 / 设计 / 财务 / 文案 / 路演队友的项目发起人；
 - 想跨学院、跨专业找互补队友的低年级同学；
-- 后续可扩展到学院创新创业中心、社团与指导老师（内测阶段先服务本校同学）。
+- 后续可扩展到学院创新创业中心、社团与指导老师（试点阶段先服务本校同学）。
 
 ## 怎么用
 
@@ -111,8 +111,8 @@ teammate-platform/
 ├── apps/web/             # Vue 3 前端
 │   ├── src/pages/        # 首页、项目详情、发布招募、我的组队、技能名片、登录
 │   ├── src/components/   # 导航、项目卡、匹配徽章等
-│   ├── src/services/     # API 封装 + 静态演示模式本地 API
-│   └── src/demo/seed.json# 演示模式种子数据（由 scripts/export-demo-seed.js 生成）
+│   ├── src/services/     # API 封装（线上 Workers / 本机 Express 共用）
+│   └── src/demo/seed.json# 演示种子数据（供无服务器内存 SQL 适配器读取）
 ├── tests/api.test.js     # 后端接口集成测试
 ├── docs/                 # API 文档、数据库结构、截图、交付说明
 └── scripts/              # 开发启动、种子导出
@@ -120,15 +120,12 @@ teammate-platform/
 
 ## 已知限制
 
-- **在线演示版**是纯静态站点，数据只存在浏览器 `localStorage`，不支持多人实时共享；要体验真实的多用户审核流，请按 README 本机启动 Express + SQLite 版本；
+- 线上版运行在 Cloudflare Workers，演示数据保存在 Durable Object 内存中，冷启动或重新部署后会恢复为种子数据；需要长期持久化时请按 README 本机启动 Express + SQLite 版本，或将线上数据层接入 D1/SQLite；
 - 未提供站内即时聊天与文件上传，申请通过后通过用户预留的微信/QQ 联系；
 - 匹配度是基于明确规则的启发式计算，不是 AI 推荐，也不承诺组队一定获奖；
 - 不收集学号、身份证等敏感信息；不做在线支付；
-- 内测种子数据为化名演示内容，未接入学校真实赛事系统。
+- 种子数据为虚构化名演示内容，未接入学校真实赛事系统。
 
-## 致敬与复用说明
-
-界面主题、`SpotlightCard` / `ShinyText` 组件与动效思路复用自本人此前的 Vue 项目 `campus-coin-platform`（前端依赖与动效组件原始许可保留在 `apps/web/src/components/effects/LICENSE.md`）。本项目的业务模型、接口、页面与测试均为重新实现。
 
 ## 许可
 
